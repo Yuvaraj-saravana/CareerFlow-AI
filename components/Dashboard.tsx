@@ -24,7 +24,7 @@ const mockSalaryData = [
 ];
 
 const StatCard: React.FC<{ title: string; value: string; trend: string; icon: any; color: string }> = ({ title, value, trend, icon: Icon, color }) => (
-  <Card className="p-10 border-2 dark:bg-neutral-900 dark:border-neutral-800 relative overflow-hidden group">
+  <Card className="p-10 glass-panel relative overflow-hidden group">
     <div className={`absolute top-0 right-0 w-32 h-32 ${color.replace('bg-', 'text-')} opacity-[0.03] dark:opacity-[0.05] rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-1000`}>
         <Icon className="w-full h-full" />
     </div>
@@ -101,7 +101,7 @@ const Dashboard: React.FC = () => {
 
         {loading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <Card className="flex items-center justify-center p-48 border-2 border-dashed dark:bg-neutral-900/50 dark:border-neutral-800 rounded-[3rem] overflow-hidden relative">
+                <Card className="flex items-center justify-center p-48 border-2 border-dashed glass-panel rounded-[3rem] overflow-hidden relative">
                     <div className="absolute inset-0 bg-primary-600/[0.02] animate-pulse"></div>
                     <div className="flex flex-col items-center gap-8 relative z-10">
                         <div className="relative">
@@ -149,7 +149,7 @@ const Dashboard: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                    <Card className="lg:col-span-2 p-12 border-2 dark:bg-neutral-900 dark:border-neutral-800 relative z-10 overflow-hidden">
+                    <Card className="lg:col-span-2 p-12 glass-panel relative z-10 overflow-hidden">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-primary-600/[0.02] rounded-full blur-3xl -mr-32 -mt-32"></div>
                         <div className="flex items-center justify-between mb-12 relative z-10">
                             <div className="flex items-center gap-6">
@@ -176,7 +176,7 @@ const Dashboard: React.FC = () => {
                                     <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#737373', fontSize: 10, fontWeight: 900 }} dy={20} />
                                     <YAxis axisLine={false} tickLine={false} tick={{ fill: '#737373', fontSize: 10, fontWeight: 900 }} dx={-15} />
                                     <Tooltip
-                                        contentStyle={{ backgroundColor: '#0a0a0a', border: '2px solid #262626', borderRadius: '24px', color: '#fff', fontSize: '12px', fontWeight: '900', padding: '16px 24px', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.8)', fontStyle: 'italic' }}
+                                        contentStyle={{ backgroundColor: 'rgba(10, 10, 10, 0.75)', backdropFilter: 'blur(16px)', border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '24px', color: '#fff', fontSize: '12px', fontWeight: '900', padding: '16px 24px', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.8)', fontStyle: 'italic' }}
                                         itemStyle={{ color: '#3b82f6' }}
                                         cursor={{ stroke: '#3b82f6', strokeWidth: 3, strokeDasharray: '8 8' }}
                                     />
@@ -186,7 +186,7 @@ const Dashboard: React.FC = () => {
                         </div>
                     </Card>
 
-                    <Card className="p-12 border-2 dark:bg-neutral-900 dark:border-neutral-800 relative z-10">
+                    <Card className="p-12 glass-panel relative z-10">
                         <div className="flex items-center gap-6 mb-12">
                             <div className="w-14 h-14 bg-success-100 dark:bg-success-900/30 text-success-600 rounded-[1.25rem] flex items-center justify-center shadow-inner">
                                 <Layers className="w-7 h-7" />
@@ -201,7 +201,7 @@ const Dashboard: React.FC = () => {
                                 <BarChart data={mockSalaryData} layout="vertical" margin={{ left: 0, right: 30 }}>
                                     <XAxis type="number" hide />
                                     <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: '#737373', fontSize: 12, fontWeight: 900 }} width={80} />
-                                    <Tooltip cursor={{ fill: '#2563eb', opacity: 0.03 }} contentStyle={{ borderRadius: '24px', backgroundColor: '#0a0a0a', border: '2px solid #262626', color: '#fff', fontWeight: '900', italic: true }} />
+                                    <Tooltip cursor={{ fill: '#2563eb', opacity: 0.03 }} contentStyle={{ borderRadius: '24px', backgroundColor: 'rgba(10, 10, 10, 0.75)', backdropFilter: 'blur(16px)', border: '1px solid rgba(255, 255, 255, 0.1)', color: '#fff', fontWeight: '900', italic: true }} />
                                     <Bar dataKey="salary" fill="#10b981" radius={[0, 16, 16, 0]} barSize={40} animationDuration={2500} />
                                 </BarChart>
                             </ResponsiveContainer>
@@ -210,7 +210,7 @@ const Dashboard: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <Card className="p-12 border-2 dark:bg-neutral-900 dark:border-neutral-800">
+                    <Card className="p-12 glass-panel">
                         <header className="flex items-center gap-6 mb-10">
                             <div className="w-12 h-12 bg-primary-600 text-white rounded-[1.25rem] flex items-center justify-center shadow-xl">
                                 <Target className="w-7 h-7" />
@@ -237,7 +237,7 @@ const Dashboard: React.FC = () => {
                         </div>
                     </Card>
 
-                    <Card className="p-12 border-2 dark:bg-neutral-900 dark:border-neutral-800">
+                    <Card className="p-12 glass-panel">
                         <header className="flex items-center gap-6 mb-10">
                             <div className="w-12 h-12 bg-accent-600 text-white rounded-[1.25rem] flex items-center justify-center shadow-xl">
                                 <Zap className="w-7 h-7" />

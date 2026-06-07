@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Send, User, Bot, Loader2, X, MessageSquare, Sparkles } from './ui/Icons';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const API_KEY = "-";
+const API_KEY = import.meta.env.VITE_GROQ_API_KEY || "";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 interface Message {
@@ -94,10 +94,11 @@ const CareerChatbot: React.FC = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20, x: 20 }}
+            initial={{ opacity: 0, scale: 0.85, y: 40, x: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0, x: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20, x: 20 }}
-            className="w-[400px] h-[600px] bg-white rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] border border-gray-100 flex flex-col overflow-hidden"
+            exit={{ opacity: 0, scale: 0.85, y: 40, x: 20 }}
+            transition={{ type: 'spring', stiffness: 220, damping: 23 }}
+            className="w-[400px] h-[600px] bg-white/85 dark:bg-neutral-900/80 backdrop-blur-xl rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-white/20 dark:border-neutral-800/40 flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="bg-primary-600 p-6 flex items-center justify-between text-white relative">
@@ -154,15 +155,16 @@ const CareerChatbot: React.FC = () => {
 
               {messages.map((msg, idx) => (
                 <motion.div
-                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  initial={{ opacity: 0, y: 20, scale: 0.93 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 25 }}
                   key={idx}
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
-                  <div className={`max-w-[85%] p-4 rounded-2xl shadow-sm ${
+                  <div className={`max-w-[85%] p-4 rounded-2xl shadow-md ${
                     msg.role === 'user' 
                       ? 'bg-primary-600 text-white rounded-tr-none' 
-                      : 'bg-white border border-gray-100 text-gray-800 rounded-tl-none'
+                      : 'glass-panel text-gray-800 dark:text-neutral-100 rounded-tl-none'
                   }`}>
                     <div className="flex items-center gap-2 mb-1.5 opacity-60">
                         {msg.role === 'user' ? (
@@ -177,7 +179,7 @@ const CareerChatbot: React.FC = () => {
                             </>
                         )}
                     </div>
-                    <p className="text-sm leading-relaxed whitespace-pre-wrap font-medium">
+                    <p className="text-sm leading-relaxed whitespace-pre-wrap font-medium tracking-wide">
                       {msg.content}
                     </p>
                   </div>
@@ -200,8 +202,8 @@ const CareerChatbot: React.FC = () => {
             </div>
 
             {/* Input Area */}
-            <div className="p-5 bg-white border-t border-gray-100">
-              <div className="flex items-center gap-3 bg-gray-50 p-2 rounded-2xl focus-within:ring-2 focus-within:ring-primary-500/20 transition-all border border-gray-200 focus-within:border-primary-400">
+            <div className="p-5 bg-white/60 dark:bg-neutral-900/60 border-t border-neutral-100 dark:border-neutral-800/40">
+              <div className="flex items-center gap-3 bg-neutral-50 dark:bg-neutral-950 p-2 rounded-2xl focus-within:ring-2 focus-within:ring-primary-500/20 transition-all border border-neutral-200 dark:border-neutral-800/60 focus-within:border-primary-400">
                 <input
                   type="text"
                   value={input}

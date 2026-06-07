@@ -64,17 +64,17 @@ const LevelNode: React.FC<{ module: TrainingModule; index: number; onClick: () =
         onClick={isActive ? onClick : undefined}
         disabled={!isActive && !isGoal}
         className={`
-          relative transition-all duration-500 bg-white dark:bg-neutral-900 group-hover:scale-[1.05] active:scale-[0.95]
+          relative transition-all duration-500 glass-panel group-hover:scale-[1.06] active:scale-[0.94]
           ${isGoal 
             ? 'flex flex-col items-center justify-center text-center p-10 rounded-[2.5rem] min-w-[320px] border-2 border-neutral-100 dark:border-neutral-800 shadow-2xl shadow-neutral-200/40 dark:shadow-black/50 mt-16 scale-110' 
             : 'flex items-center gap-6 p-5 rounded-3xl min-w-[260px]'
           }
           ${isActive && !isGoal 
-            ? 'shadow-2xl shadow-primary-500/30 border-2 border-primary-500 cursor-pointer ring-4 ring-primary-500/10' 
+            ? 'shadow-2xl shadow-primary-500/40 border-2 border-primary-500 cursor-pointer ring-4 ring-primary-500/20 scale-102 filter drop-shadow(0 0 10px rgba(59,130,246,0.25))' 
             : isCompleted && !isGoal 
-              ? 'shadow-xl shadow-neutral-200/50 dark:shadow-black/20 border-2 border-success-500/30' 
+              ? 'shadow-xl shadow-success-500/20 border-2 border-success-500/30 filter drop-shadow(0 0 10px rgba(16,185,129,0.15))' 
               : isLocked && !isGoal 
-                ? 'shadow-sm border border-neutral-100 dark:border-neutral-800 opacity-60 grayscale scale-95'
+                ? 'shadow-sm border border-neutral-100 dark:border-neutral-800 opacity-45 grayscale blur-[0.7px] scale-93'
                 : 'border-2 border-neutral-100 dark:border-neutral-800' 
           }
         `}
@@ -179,7 +179,13 @@ const RoadmapScreen: React.FC<{ modules: TrainingModule[], onModuleClick: (modul
                 strokeWidth="4"
                 strokeLinecap="round"
                 fill="none"
-                className={`animate-draw-branch ${!isUnlocked ? 'text-neutral-200 dark:text-neutral-800 opacity-30' : ''}`}
+                className={`animate-draw-branch ${
+                  !isUnlocked 
+                    ? 'text-neutral-200 dark:text-neutral-800 opacity-30' 
+                    : mod.status === 'completed'
+                      ? 'glow-branch-completed'
+                      : 'glow-branch-unlocked'
+                }`}
                 style={{ animationDelay: `${0.2 + i * 0.15}s` }}
               />
             )}
